@@ -1,0 +1,20 @@
+{
+  "predict_requests": 4,
+  "invalid_requests": 1,
+  "server_errors": 0,
+  "latency_p95_ms": 3.658,
+  "inference_ms_per_request": [
+    2.759,
+    1.559,
+    1.457
+  ],
+  "input_chars_per_request": [
+    75,
+    64,
+    53
+  ],
+  "below_confidence_threshold": 0,
+  "artifact_size_bytes": 1609219,
+  "container_cpu_limit": 1,
+  "container_memory_limit_mib": 512
+}

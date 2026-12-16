@@ -1,0 +1,117 @@
+{
+  "baseline": {
+    "dag_id": "ticket_routing",
+    "run_id": "manual__2026-12-06T16:47:36.282255+00:00",
+    "state": "failed",
+    "dependencies": {
+      "prepare": [
+        "evaluate"
+      ],
+      "evaluate": [
+        "validate"
+      ],
+      "validate": [
+        "publish"
+      ],
+      "publish": []
+    },
+    "tasks": {
+      "prepare": "success",
+      "evaluate": "success",
+      "validate": "failed",
+      "publish": "upstream_failed"
+    }
+  },
+  "previous": {
+    "dag_id": "ticket_routing",
+    "run_id": "manual__2026-12-06T16:47:47.113951+00:00",
+    "state": "success",
+    "dependencies": {
+      "prepare": [
+        "evaluate"
+      ],
+      "evaluate": [
+        "validate"
+      ],
+      "validate": [
+        "publish"
+      ],
+      "publish": []
+    },
+    "tasks": {
+      "prepare": "success",
+      "evaluate": "success",
+      "validate": "success",
+      "publish": "success"
+    }
+  },
+  "candidate": {
+    "dag_id": "ticket_routing",
+    "run_id": "manual__2026-12-06T16:47:59.286341+00:00",
+    "state": "success",
+    "dependencies": {
+      "prepare": [
+        "evaluate"
+      ],
+      "evaluate": [
+        "validate"
+      ],
+      "validate": [
+        "publish"
+      ],
+      "publish": []
+    },
+    "tasks": {
+      "prepare": "success",
+      "evaluate": "success",
+      "validate": "success",
+      "publish": "success"
+    }
+  },
+  "degraded": {
+    "dag_id": "ticket_routing",
+    "run_id": "manual__2026-12-06T16:48:17.599680+00:00",
+    "state": "failed",
+    "dependencies": {
+      "prepare": [
+        "evaluate"
+      ],
+      "evaluate": [
+        "validate"
+      ],
+      "validate": [
+        "publish"
+      ],
+      "publish": []
+    },
+    "tasks": {
+      "prepare": "success",
+      "evaluate": "success",
+      "validate": "failed",
+      "publish": "upstream_failed"
+    }
+  },
+  "repeat": {
+    "dag_id": "ticket_routing",
+    "run_id": "manual__2026-12-06T16:48:24.509341+00:00",
+    "state": "success",
+    "dependencies": {
+      "prepare": [
+        "evaluate"
+      ],
+      "evaluate": [
+        "validate"
+      ],
+      "validate": [
+        "publish"
+      ],
+      "publish": []
+    },
+    "tasks": {
+      "prepare": "success",
+      "evaluate": "success",
+      "validate": "success",
+      "publish": "success"
+    }
+  }
+}

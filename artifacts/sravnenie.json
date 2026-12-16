@@ -1,0 +1,1220 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "data_sha256": "f187c090e59581c2bbf3aa1377c8db4dd647464ecf2ae51bf8966e42e0ed6bc0",
+  "eval_sha256": "681b10ddd8d1a89469791d75b0c15729b47d56fa05a0e7a5c12be449031a3ee8",
+  "seed": 42,
+  "validation_seed": 101,
+  "train_rows": 5721,
+  "test_rows": 1431,
+  "inner_train_rows": 4576,
+  "validation_rows": 1145,
+  "validation_macro_f1": {
+    "baseline": 0.664809331160402,
+    "previous": 0.8146488750992615,
+    "candidate": 0.8163879159116919
+  },
+  "results": {
+    "baseline": {
+      "variant": "baseline",
+      "eval_correct": 12,
+      "eval_total": 17,
+      "eval_accuracy": 0.7058823529411765,
+      "borderline_accuracy": 0.4,
+      "invalid_ok": 3,
+      "invalid_total": 3,
+      "test_accuracy": 0.8364779874213837,
+      "test_f1_macro": 0.6826175374234867,
+      "confusion_labels": [
+        "Billing and Payments",
+        "Returns and Exchanges",
+        "Technical Support"
+      ],
+      "confusion_matrix": [
+        [
+          236,
+          4,
+          79
+        ],
+        [
+          18,
+          37,
+          109
+        ],
+        [
+          22,
+          2,
+          924
+        ]
+      ],
+      "fit_rows": 5721,
+      "model_params": {
+        "variant": "baseline",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 1500,
+        "sublinear_tf": false,
+        "short_input_weight": 0.0,
+        "char_weight": 0.0,
+        "classifier": "LogisticRegression",
+        "C": 1.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "class_weight": null
+      },
+      "cases": [
+        {
+          "id": "N01",
+          "kind": "normal",
+          "text": "My invoice shows two charges for the same subscription. Please refund the duplicate payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Два списания по одному счёту.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.965599549929416,
+          "correct": true
+        },
+        {
+          "id": "N02",
+          "kind": "normal",
+          "text": "Where can I download the tax invoice and update my credit card details for the next payment?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Документы и реквизиты оплаты.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.867202278846153,
+          "correct": true
+        },
+        {
+          "id": "N03",
+          "kind": "normal",
+          "text": "I cancelled my subscription last month but I was still billed. Could you correct the charges?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Списание после отмены подписки.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.6891921839917021,
+          "correct": true
+        },
+        {
+          "id": "N04",
+          "kind": "normal",
+          "text": "My bank transfer was confirmed yesterday but the balance still shows the invoice as unpaid.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Нужно проверить зачисление платежа.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.47105186372571206,
+          "correct": false
+        },
+        {
+          "id": "N05",
+          "kind": "normal",
+          "text": "I received the wrong shoe size and want to exchange the item for size 42.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужен обмен товара.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.4428834412326159,
+          "correct": false
+        },
+        {
+          "id": "N06",
+          "kind": "normal",
+          "text": "The jacket does not fit. Please send a shipping label so I can return the order.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужна этикетка для возврата товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.7954028442443208,
+          "correct": true
+        },
+        {
+          "id": "N07",
+          "kind": "normal",
+          "text": "Can I return an unopened item after ten days? Please explain your returns policy.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Вопрос об условиях возврата.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.9033130386127266,
+          "correct": true
+        },
+        {
+          "id": "N08",
+          "kind": "normal",
+          "text": "I need to return a damaged product I received in the mail. Can you authorize the return?",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Запрос на возврат повреждённого товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.8851904780391942,
+          "correct": true
+        },
+        {
+          "id": "N09",
+          "kind": "normal",
+          "text": "The app crashes on startup after the latest update. I see an error code on the login screen.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой приложения после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.8164261008245471,
+          "correct": true
+        },
+        {
+          "id": "N10",
+          "kind": "normal",
+          "text": "My printer stopped connecting to Wi-Fi after I installed the new driver. How can I fix it?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой подключения принтера.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.4926400969200079,
+          "correct": true
+        },
+        {
+          "id": "N11",
+          "kind": "normal",
+          "text": "The software freezes whenever I open the dashboard. Restarting the device does not help.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужна диагностика зависания.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.9612534315263915,
+          "correct": true
+        },
+        {
+          "id": "N12",
+          "kind": "normal",
+          "text": "Since the firmware update, my device reboots every time I enable Bluetooth.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой устройства после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.8164773853223583,
+          "correct": true
+        },
+        {
+          "id": "B01",
+          "kind": "borderline",
+          "text": "The checkout page froze, then my card was charged twice. Please reverse the extra charge.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Главная просьба касается уже совершённого двойного списания. Сбой страницы объясняет, как это произошло.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.44970657588933205,
+          "correct": true
+        },
+        {
+          "id": "B02",
+          "kind": "borderline",
+          "text": "My account page is working now, but I still cannot find the invoice for a completed payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Сбой аккаунта устранён. Остался вопрос о счёте.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.7987110435435929,
+          "correct": true
+        },
+        {
+          "id": "B03",
+          "kind": "borderline",
+          "text": "The refund amount is unclear. I sent back the wrong-sized item last week and need the status of the return.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Пользователь спрашивает о возврате конкретного товара и его статусе.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.7046567102641275,
+          "correct": false
+        },
+        {
+          "id": "B04",
+          "kind": "borderline",
+          "text": "The item arrived damaged. I can still turn it on, but I would like to exchange it for a new one.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Есть техническая деталь, но явная просьба об обмене задаёт очередь.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.4879516465150705,
+          "correct": false
+        },
+        {
+          "id": "B05",
+          "kind": "borderline",
+          "text": "The checkout form crashes in two browsers before I can enter a card. No payment went through. Can you fix the error?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужно починить форму. Платёж не совершался.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.6136337547705306,
+          "correct": false
+        },
+        {
+          "id": "I01",
+          "kind": "invalid",
+          "text": "",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Пустой текст.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I02",
+          "kind": "invalid",
+          "text": "   \n  ",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Текст только из пробельных символов.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I03",
+          "kind": "invalid",
+          "text": 12345,
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Число передано вместо строки.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        }
+      ],
+      "passed": false
+    },
+    "previous": {
+      "variant": "previous",
+      "eval_correct": 15,
+      "eval_total": 17,
+      "eval_accuracy": 0.8823529411764706,
+      "borderline_accuracy": 0.6,
+      "invalid_ok": 3,
+      "invalid_total": 3,
+      "test_accuracy": 0.893780573025856,
+      "test_f1_macro": 0.8417890659933255,
+      "confusion_labels": [
+        "Billing and Payments",
+        "Returns and Exchanges",
+        "Technical Support"
+      ],
+      "confusion_matrix": [
+        [
+          293,
+          4,
+          22
+        ],
+        [
+          15,
+          116,
+          33
+        ],
+        [
+          37,
+          41,
+          870
+        ]
+      ],
+      "fit_rows": 15984,
+      "model_params": {
+        "variant": "previous",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 30000,
+        "sublinear_tf": true,
+        "short_input_weight": 1.0,
+        "char_weight": 0.0,
+        "classifier": "LogisticRegression",
+        "C": 3.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "class_weight": "balanced"
+      },
+      "cases": [
+        {
+          "id": "N01",
+          "kind": "normal",
+          "text": "My invoice shows two charges for the same subscription. Please refund the duplicate payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Два списания по одному счёту.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.993522729171362,
+          "correct": true
+        },
+        {
+          "id": "N02",
+          "kind": "normal",
+          "text": "Where can I download the tax invoice and update my credit card details for the next payment?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Документы и реквизиты оплаты.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.9497173150607942,
+          "correct": true
+        },
+        {
+          "id": "N03",
+          "kind": "normal",
+          "text": "I cancelled my subscription last month but I was still billed. Could you correct the charges?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Списание после отмены подписки.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.9573988671707485,
+          "correct": true
+        },
+        {
+          "id": "N04",
+          "kind": "normal",
+          "text": "My bank transfer was confirmed yesterday but the balance still shows the invoice as unpaid.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Нужно проверить зачисление платежа.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.6647524379129491,
+          "correct": true
+        },
+        {
+          "id": "N05",
+          "kind": "normal",
+          "text": "I received the wrong shoe size and want to exchange the item for size 42.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужен обмен товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.4739640682164569,
+          "correct": true
+        },
+        {
+          "id": "N06",
+          "kind": "normal",
+          "text": "The jacket does not fit. Please send a shipping label so I can return the order.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужна этикетка для возврата товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.6559886030516229,
+          "correct": true
+        },
+        {
+          "id": "N07",
+          "kind": "normal",
+          "text": "Can I return an unopened item after ten days? Please explain your returns policy.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Вопрос об условиях возврата.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.9910972948268096,
+          "correct": true
+        },
+        {
+          "id": "N08",
+          "kind": "normal",
+          "text": "I need to return a damaged product I received in the mail. Can you authorize the return?",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Запрос на возврат повреждённого товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.9942887301196974,
+          "correct": true
+        },
+        {
+          "id": "N09",
+          "kind": "normal",
+          "text": "The app crashes on startup after the latest update. I see an error code on the login screen.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой приложения после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.690243313864412,
+          "correct": true
+        },
+        {
+          "id": "N10",
+          "kind": "normal",
+          "text": "My printer stopped connecting to Wi-Fi after I installed the new driver. How can I fix it?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой подключения принтера.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.6066820718867257,
+          "correct": true
+        },
+        {
+          "id": "N11",
+          "kind": "normal",
+          "text": "The software freezes whenever I open the dashboard. Restarting the device does not help.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужна диагностика зависания.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.9453621100057028,
+          "correct": true
+        },
+        {
+          "id": "N12",
+          "kind": "normal",
+          "text": "Since the firmware update, my device reboots every time I enable Bluetooth.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой устройства после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.7664989411651437,
+          "correct": true
+        },
+        {
+          "id": "B01",
+          "kind": "borderline",
+          "text": "The checkout page froze, then my card was charged twice. Please reverse the extra charge.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Главная просьба касается уже совершённого двойного списания. Сбой страницы объясняет, как это произошло.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.6928405966859269,
+          "correct": true
+        },
+        {
+          "id": "B02",
+          "kind": "borderline",
+          "text": "My account page is working now, but I still cannot find the invoice for a completed payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Сбой аккаунта устранён. Остался вопрос о счёте.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.918504711536869,
+          "correct": true
+        },
+        {
+          "id": "B03",
+          "kind": "borderline",
+          "text": "The refund amount is unclear. I sent back the wrong-sized item last week and need the status of the return.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Пользователь спрашивает о возврате конкретного товара и его статусе.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.47884666626735556,
+          "correct": true
+        },
+        {
+          "id": "B04",
+          "kind": "borderline",
+          "text": "The item arrived damaged. I can still turn it on, but I would like to exchange it for a new one.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Есть техническая деталь, но явная просьба об обмене задаёт очередь.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.4694581169263342,
+          "correct": false
+        },
+        {
+          "id": "B05",
+          "kind": "borderline",
+          "text": "The checkout form crashes in two browsers before I can enter a card. No payment went through. Can you fix the error?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужно починить форму. Платёж не совершался.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.6993007992507626,
+          "correct": false
+        },
+        {
+          "id": "I01",
+          "kind": "invalid",
+          "text": "",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Пустой текст.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I02",
+          "kind": "invalid",
+          "text": "   \n  ",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Текст только из пробельных символов.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I03",
+          "kind": "invalid",
+          "text": 12345,
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Число передано вместо строки.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        }
+      ],
+      "passed": true
+    },
+    "candidate": {
+      "variant": "candidate",
+      "eval_correct": 16,
+      "eval_total": 17,
+      "eval_accuracy": 0.9411764705882353,
+      "borderline_accuracy": 0.8,
+      "invalid_ok": 3,
+      "invalid_total": 3,
+      "test_accuracy": 0.8902865129280224,
+      "test_f1_macro": 0.8387079555996255,
+      "confusion_labels": [
+        "Billing and Payments",
+        "Returns and Exchanges",
+        "Technical Support"
+      ],
+      "confusion_matrix": [
+        [
+          291,
+          4,
+          24
+        ],
+        [
+          15,
+          117,
+          32
+        ],
+        [
+          39,
+          43,
+          866
+        ]
+      ],
+      "fit_rows": 15984,
+      "model_params": {
+        "variant": "candidate",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 30000,
+        "sublinear_tf": true,
+        "short_input_weight": 2.0,
+        "char_weight": 0.5,
+        "classifier": "LogisticRegression",
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "char_min_df": 3,
+        "char_max_features": 40000,
+        "C": 3.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "class_weight": "balanced"
+      },
+      "cases": [
+        {
+          "id": "N01",
+          "kind": "normal",
+          "text": "My invoice shows two charges for the same subscription. Please refund the duplicate payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Два списания по одному счёту.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.9988931968353161,
+          "correct": true
+        },
+        {
+          "id": "N02",
+          "kind": "normal",
+          "text": "Where can I download the tax invoice and update my credit card details for the next payment?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Документы и реквизиты оплаты.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.9866558191281888,
+          "correct": true
+        },
+        {
+          "id": "N03",
+          "kind": "normal",
+          "text": "I cancelled my subscription last month but I was still billed. Could you correct the charges?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Списание после отмены подписки.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.990949248127787,
+          "correct": true
+        },
+        {
+          "id": "N04",
+          "kind": "normal",
+          "text": "My bank transfer was confirmed yesterday but the balance still shows the invoice as unpaid.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Нужно проверить зачисление платежа.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.7128518024635145,
+          "correct": true
+        },
+        {
+          "id": "N05",
+          "kind": "normal",
+          "text": "I received the wrong shoe size and want to exchange the item for size 42.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужен обмен товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.490539815234765,
+          "correct": true
+        },
+        {
+          "id": "N06",
+          "kind": "normal",
+          "text": "The jacket does not fit. Please send a shipping label so I can return the order.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужна этикетка для возврата товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.7887037930409744,
+          "correct": true
+        },
+        {
+          "id": "N07",
+          "kind": "normal",
+          "text": "Can I return an unopened item after ten days? Please explain your returns policy.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Вопрос об условиях возврата.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.995964269596654,
+          "correct": true
+        },
+        {
+          "id": "N08",
+          "kind": "normal",
+          "text": "I need to return a damaged product I received in the mail. Can you authorize the return?",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Запрос на возврат повреждённого товара.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.9977844383707491,
+          "correct": true
+        },
+        {
+          "id": "N09",
+          "kind": "normal",
+          "text": "The app crashes on startup after the latest update. I see an error code on the login screen.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой приложения после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.8498023276995584,
+          "correct": true
+        },
+        {
+          "id": "N10",
+          "kind": "normal",
+          "text": "My printer stopped connecting to Wi-Fi after I installed the new driver. How can I fix it?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой подключения принтера.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.8264974105482241,
+          "correct": true
+        },
+        {
+          "id": "N11",
+          "kind": "normal",
+          "text": "The software freezes whenever I open the dashboard. Restarting the device does not help.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужна диагностика зависания.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.976652668424313,
+          "correct": true
+        },
+        {
+          "id": "N12",
+          "kind": "normal",
+          "text": "Since the firmware update, my device reboots every time I enable Bluetooth.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой устройства после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 0.8548883723372643,
+          "correct": true
+        },
+        {
+          "id": "B01",
+          "kind": "borderline",
+          "text": "The checkout page froze, then my card was charged twice. Please reverse the extra charge.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Главная просьба касается уже совершённого двойного списания. Сбой страницы объясняет, как это произошло.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.8275855415012278,
+          "correct": true
+        },
+        {
+          "id": "B02",
+          "kind": "borderline",
+          "text": "My account page is working now, but I still cannot find the invoice for a completed payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Сбой аккаунта устранён. Остался вопрос о счёте.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.9763268781739961,
+          "correct": true
+        },
+        {
+          "id": "B03",
+          "kind": "borderline",
+          "text": "The refund amount is unclear. I sent back the wrong-sized item last week and need the status of the return.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Пользователь спрашивает о возврате конкретного товара и его статусе.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.5788707442508961,
+          "correct": true
+        },
+        {
+          "id": "B04",
+          "kind": "borderline",
+          "text": "The item arrived damaged. I can still turn it on, but I would like to exchange it for a new one.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Есть техническая деталь, но явная просьба об обмене задаёт очередь.",
+          "status": 200,
+          "prediction": "Returns and Exchanges",
+          "confidence": 0.41581965760571266,
+          "correct": true
+        },
+        {
+          "id": "B05",
+          "kind": "borderline",
+          "text": "The checkout form crashes in two browsers before I can enter a card. No payment went through. Can you fix the error?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужно починить форму. Платёж не совершался.",
+          "status": 200,
+          "prediction": "Billing and Payments",
+          "confidence": 0.6377870852759405,
+          "correct": false
+        },
+        {
+          "id": "I01",
+          "kind": "invalid",
+          "text": "",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Пустой текст.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I02",
+          "kind": "invalid",
+          "text": "   \n  ",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Текст только из пробельных символов.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I03",
+          "kind": "invalid",
+          "text": 12345,
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Число передано вместо строки.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        }
+      ],
+      "passed": true
+    },
+    "degraded": {
+      "variant": "degraded",
+      "eval_correct": 5,
+      "eval_total": 17,
+      "eval_accuracy": 0.29411764705882354,
+      "borderline_accuracy": 0.2,
+      "invalid_ok": 3,
+      "invalid_total": 3,
+      "test_accuracy": 0.6624737945492662,
+      "test_f1_macro": 0.26565783942833127,
+      "confusion_labels": [
+        "Billing and Payments",
+        "Returns and Exchanges",
+        "Technical Support"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          319
+        ],
+        [
+          0,
+          0,
+          164
+        ],
+        [
+          0,
+          0,
+          948
+        ]
+      ],
+      "fit_rows": 5721,
+      "model_params": {
+        "variant": "degraded",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 1500,
+        "sublinear_tf": false,
+        "short_input_weight": 0.0,
+        "char_weight": 0.0,
+        "classifier": "DummyClassifier",
+        "strategy": "most_frequent"
+      },
+      "cases": [
+        {
+          "id": "N01",
+          "kind": "normal",
+          "text": "My invoice shows two charges for the same subscription. Please refund the duplicate payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Два списания по одному счёту.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N02",
+          "kind": "normal",
+          "text": "Where can I download the tax invoice and update my credit card details for the next payment?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Документы и реквизиты оплаты.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N03",
+          "kind": "normal",
+          "text": "I cancelled my subscription last month but I was still billed. Could you correct the charges?",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Списание после отмены подписки.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N04",
+          "kind": "normal",
+          "text": "My bank transfer was confirmed yesterday but the balance still shows the invoice as unpaid.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Нужно проверить зачисление платежа.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N05",
+          "kind": "normal",
+          "text": "I received the wrong shoe size and want to exchange the item for size 42.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужен обмен товара.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N06",
+          "kind": "normal",
+          "text": "The jacket does not fit. Please send a shipping label so I can return the order.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Нужна этикетка для возврата товара.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N07",
+          "kind": "normal",
+          "text": "Can I return an unopened item after ten days? Please explain your returns policy.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Вопрос об условиях возврата.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N08",
+          "kind": "normal",
+          "text": "I need to return a damaged product I received in the mail. Can you authorize the return?",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Запрос на возврат повреждённого товара.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "N09",
+          "kind": "normal",
+          "text": "The app crashes on startup after the latest update. I see an error code on the login screen.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой приложения после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "N10",
+          "kind": "normal",
+          "text": "My printer stopped connecting to Wi-Fi after I installed the new driver. How can I fix it?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой подключения принтера.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "N11",
+          "kind": "normal",
+          "text": "The software freezes whenever I open the dashboard. Restarting the device does not help.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужна диагностика зависания.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "N12",
+          "kind": "normal",
+          "text": "Since the firmware update, my device reboots every time I enable Bluetooth.",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Сбой устройства после обновления.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "B01",
+          "kind": "borderline",
+          "text": "The checkout page froze, then my card was charged twice. Please reverse the extra charge.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Главная просьба касается уже совершённого двойного списания. Сбой страницы объясняет, как это произошло.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "B02",
+          "kind": "borderline",
+          "text": "My account page is working now, but I still cannot find the invoice for a completed payment.",
+          "expected_queue": "Billing and Payments",
+          "expected_status": 200,
+          "reason": "Сбой аккаунта устранён. Остался вопрос о счёте.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "B03",
+          "kind": "borderline",
+          "text": "The refund amount is unclear. I sent back the wrong-sized item last week and need the status of the return.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Пользователь спрашивает о возврате конкретного товара и его статусе.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "B04",
+          "kind": "borderline",
+          "text": "The item arrived damaged. I can still turn it on, but I would like to exchange it for a new one.",
+          "expected_queue": "Returns and Exchanges",
+          "expected_status": 200,
+          "reason": "Есть техническая деталь, но явная просьба об обмене задаёт очередь.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": false
+        },
+        {
+          "id": "B05",
+          "kind": "borderline",
+          "text": "The checkout form crashes in two browsers before I can enter a card. No payment went through. Can you fix the error?",
+          "expected_queue": "Technical Support",
+          "expected_status": 200,
+          "reason": "Нужно починить форму. Платёж не совершался.",
+          "status": 200,
+          "prediction": "Technical Support",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "id": "I01",
+          "kind": "invalid",
+          "text": "",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Пустой текст.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I02",
+          "kind": "invalid",
+          "text": "   \n  ",
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Текст только из пробельных символов.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        },
+        {
+          "id": "I03",
+          "kind": "invalid",
+          "text": 12345,
+          "expected_queue": null,
+          "expected_status": 422,
+          "reason": "Число передано вместо строки.",
+          "status": 422,
+          "prediction": null,
+          "confidence": null,
+          "correct": true
+        }
+      ],
+      "passed": false
+    }
+  },
+  "error_checks": [
+    {
+      "variant": "previous",
+      "id": "B04",
+      "removed": "I can still turn it on, but ",
+      "text": "The item arrived damaged. I would like to exchange it for a new one.",
+      "prediction": "Returns and Exchanges",
+      "confidence": 0.47809564087006357
+    },
+    {
+      "variant": "candidate",
+      "id": "B05",
+      "removed": "No payment went through. ",
+      "text": "The checkout form crashes in two browsers before I can enter a card. Can you fix the error?",
+      "prediction": "Technical Support",
+      "confidence": 0.8941997977014522
+    }
+  ]
+}

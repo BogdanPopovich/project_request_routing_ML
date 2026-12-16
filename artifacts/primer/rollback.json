@@ -1,0 +1,125 @@
+{
+  "candidate": {
+    "health": {
+      "status": "ok"
+    },
+    "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+    "variant": "candidate",
+    "registry_version": "2",
+    "predictions": [
+      {
+        "expected_queue": "Billing and Payments",
+        "http_status": 200,
+        "category": "Billing and Payments",
+        "confidence": 0.999,
+        "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+        "request_id": "1424b924fce142988904b898103bb228"
+      },
+      {
+        "expected_queue": "Returns and Exchanges",
+        "http_status": 200,
+        "category": "Returns and Exchanges",
+        "confidence": 0.7604,
+        "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+        "request_id": "0d194542c6e74faaaa08ce989d2ddea9"
+      },
+      {
+        "expected_queue": "Technical Support",
+        "http_status": 200,
+        "category": "Technical Support",
+        "confidence": 0.9676,
+        "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+        "request_id": "646813f5cb114f2e9f248106716f17cc"
+      },
+      {
+        "expected_queue": null,
+        "http_status": 422,
+        "error": "invalid_input",
+        "message": "Передайте непустое текстовое поле text до 3000 символов.",
+        "request_id": "48c5d3ea80704e099a4c758a664a4fa1"
+      }
+    ]
+  },
+  "rollback": {
+    "health": {
+      "status": "ok"
+    },
+    "model_version": "450d8630c31d48998daba0cb56b157fb",
+    "variant": "previous",
+    "registry_version": "1",
+    "predictions": [
+      {
+        "expected_queue": "Billing and Payments",
+        "http_status": 200,
+        "category": "Billing and Payments",
+        "confidence": 0.9906,
+        "model_version": "450d8630c31d48998daba0cb56b157fb",
+        "request_id": "38a2ad46bd6e47e1859a82809dbd6077"
+      },
+      {
+        "expected_queue": "Returns and Exchanges",
+        "http_status": 200,
+        "category": "Returns and Exchanges",
+        "confidence": 0.5477,
+        "model_version": "450d8630c31d48998daba0cb56b157fb",
+        "request_id": "9f6791be7afa4d7a99ba0cf4a2b57c3a"
+      },
+      {
+        "expected_queue": "Technical Support",
+        "http_status": 200,
+        "category": "Technical Support",
+        "confidence": 0.8738,
+        "model_version": "450d8630c31d48998daba0cb56b157fb",
+        "request_id": "4f2b5a0c187e42fba6925ee0619c1cf9"
+      },
+      {
+        "expected_queue": null,
+        "http_status": 422,
+        "error": "invalid_input",
+        "message": "Передайте непустое текстовое поле text до 3000 символов.",
+        "request_id": "407e2b4a2a8443879056f69a6a940d44"
+      }
+    ]
+  },
+  "restore": {
+    "health": {
+      "status": "ok"
+    },
+    "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+    "variant": "candidate",
+    "registry_version": "2",
+    "predictions": [
+      {
+        "expected_queue": "Billing and Payments",
+        "http_status": 200,
+        "category": "Billing and Payments",
+        "confidence": 0.999,
+        "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+        "request_id": "b5c110da29f948a086747d73fa831ac3"
+      },
+      {
+        "expected_queue": "Returns and Exchanges",
+        "http_status": 200,
+        "category": "Returns and Exchanges",
+        "confidence": 0.7604,
+        "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+        "request_id": "6e81408d3ba34b269cec3c20d14f8713"
+      },
+      {
+        "expected_queue": "Technical Support",
+        "http_status": 200,
+        "category": "Technical Support",
+        "confidence": 0.9676,
+        "model_version": "f593e9b855fe4b4ea7008f9097d62ce6",
+        "request_id": "80a5baf55107481f93a90ecbd51eb464"
+      },
+      {
+        "expected_queue": null,
+        "http_status": 422,
+        "error": "invalid_input",
+        "message": "Передайте непустое текстовое поле text до 3000 символов.",
+        "request_id": "3c3e2c9d40b5415db958738c391952b8"
+      }
+    ]
+  }
+}

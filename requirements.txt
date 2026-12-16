@@ -1,0 +1,6 @@
+-r requirements-api.txt
+mlflow==2.22.0
+SQLAlchemy==2.0.41
+filelock==3.18.0
+pytest==8.3.5
+httpx==0.28.1

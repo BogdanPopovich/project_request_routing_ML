@@ -1,0 +1,6 @@
+**
+!app/
+!app/*.py
+!requirements-api.txt
+!.wheelhouse/
+!.wheelhouse/*.whl
